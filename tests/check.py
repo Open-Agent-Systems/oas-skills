@@ -12,6 +12,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Installation(unittest.TestCase):
+    def assert_license(self, entry):
+        notice = (ROOT / "LICENSE").read_bytes()
+        self.assertIn(b"Copyright (c) 2026 Open Agent Systems contributors", notice)
+        self.assertIn(b"```text\n" + notice + b"```\n", entry.read_bytes())
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory(dir=ROOT / "tests")
         self.addCleanup(temp.cleanup)
@@ -42,6 +47,7 @@ class Installation(unittest.TestCase):
             self.invoke("--target", target, "--skill", skill.name, "--apply")
             self.assertEqual(list(target.iterdir()), [target / skill.name])
             installed = target / skill.name / "SKILL.md"
+            self.assert_license(installed)
             for link in re.findall(r"\]\(([^)]+)\)", installed.read_text()):
                 if not link.startswith("https://"):
                     self.assertEqual((installed.parent / link).resolve(), installed)
@@ -49,6 +55,8 @@ class Installation(unittest.TestCase):
                              (skill / "SKILL.md").read_bytes())
         self.invoke(*args, "--apply")
         self.assertEqual(self.invoke(*args, "--apply").count("unchanged"), 10)
+        for skill in (self.source / "skills").iterdir():
+            self.assert_license(self.dest / skill.name / "SKILL.md")
 
     def test_upgrade(self):
         args = ["--target", self.dest, "--skill", "oas-migrate", "--apply"]
@@ -63,6 +71,7 @@ class Installation(unittest.TestCase):
         entry.parent.rename(backup)
         self.invoke(*args)
         self.assertEqual(entry.read_bytes(), source.read_bytes())
+        self.assert_license(entry)
         entry.parent.rename(self.root / "candidate")
         backup.rename(entry.parent)
         self.assertEqual(entry.read_bytes(), original)

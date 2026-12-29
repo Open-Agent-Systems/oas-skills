@@ -4,6 +4,12 @@
 
 Ten standalone software delivery skills. Read one as Markdown or combine several through explicit handoffs.
 
+## 许可 / License
+
+本仓原创内容采用 [MIT 许可证](LICENSE)。复制全部或实质部分时，请保留版权和许可声明。每个 `SKILL.md` 末尾均附完整许可，单独复制时也请保留。第三方依赖和下游项目自写内容的许可不受影响。
+
+Original material in this repository uses the [MIT License](LICENSE). Retain the copyright and permission notices in all copies or substantial portions. Each `SKILL.md` includes the full license at the end. Keep it when copying a skill separately. Third-party dependencies and downstream authors’ own work retain their respective terms.
+
 ## 快速开始 / Quick start
 
 从空的工作目录运行。只读技能无需安装。以下可选工具使用 Python 3.9+ 标准库、macOS 或 Linux，演练还需要 Git 2.28+。
