@@ -12,7 +12,7 @@ Scope, retention policy, owners, open obligations, trusted archive destination, 
 ## Steps
 
 1. Inventory active assignments, branches, decisions, dependencies, support windows and outstanding incidents. Confirm closure criteria and identify records under hold.
-2. Classify each item as active, deferred or eligible for archive with reason and owner. Propose isolated follow-up changes for drift. Keep canonical links and a next review date.
+2. Classify each item as active, deferred or eligible for archive with reason and owner. Propose isolated follow-up changes for drift. Keep migration history, restore evidence and replay inputs protected through the compatibility and recovery windows. Keep canonical links and a next review date.
 3. With archive authority copy eligible records into fresh restricted storage. Minimize personal data and exclude secrets. Record source revisions, checksums, retention dates and retrieval instructions.
 4. Restore into a separate empty location and compare manifest, checksums and usability. Only then mark the archive verified and update approved indexes.
 

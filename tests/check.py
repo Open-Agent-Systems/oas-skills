@@ -41,10 +41,49 @@ class Installation(unittest.TestCase):
             target.mkdir()
             self.invoke("--target", target, "--skill", skill.name, "--apply")
             self.assertEqual(list(target.iterdir()), [target / skill.name])
+            installed = target / skill.name / "SKILL.md"
+            for link in re.findall(r"\]\(([^)]+)\)", installed.read_text()):
+                if not link.startswith("https://"):
+                    self.assertEqual((installed.parent / link).resolve(), installed)
             self.assertEqual((target / skill.name / "SKILL.md").read_bytes(),
                              (skill / "SKILL.md").read_bytes())
         self.invoke(*args, "--apply")
-        self.assertEqual(self.invoke(*args, "--apply").count("unchanged"), 9)
+        self.assertEqual(self.invoke(*args, "--apply").count("unchanged"), 10)
+
+    def test_upgrade(self):
+        args = ["--target", self.dest, "--skill", "oas-migrate", "--apply"]
+        self.invoke(*args)
+        entry = self.dest / "oas-migrate/SKILL.md"
+        original = entry.read_bytes()
+        source = self.source / "skills/oas-migrate/SKILL.md"
+        source.write_bytes(original + b"\nRevised plan.\n")
+        self.invoke(*args, fail=True)
+        self.assertEqual(entry.read_bytes(), original)
+        backup = self.root / "previous"
+        entry.parent.rename(backup)
+        self.invoke(*args)
+        self.assertEqual(entry.read_bytes(), source.read_bytes())
+        entry.parent.rename(self.root / "candidate")
+        backup.rename(entry.parent)
+        self.assertEqual(entry.read_bytes(), original)
+
+    def test_partial_and_occupied(self):
+        args = ["--target", self.dest, "--apply"]
+        last = self.dest / "oas-retire"
+        last.write_text("reserved")
+        self.invoke(*args, fail=True)
+        self.assertEqual(last.read_text(), "reserved")
+        last.rename(self.root / "reserved")
+        last.mkdir()
+        self.invoke(*args, fail=True)
+        self.assertEqual(list(last.iterdir()), [])
+        (last / "SKILL.md").write_text("partial")
+        (last / "notes").write_text("keep")
+        self.invoke(*args, fail=True)
+        self.assertEqual(list(self.dest.iterdir()), [last])
+        last.rename(self.root / "interrupted")
+        self.assertEqual(self.invoke(*args).count("installed"), 10)
+        self.assertEqual((self.root / "interrupted/notes").read_text(), "keep")
 
     def test_custom_last(self):
         skill = self.dest / "oas-retire"

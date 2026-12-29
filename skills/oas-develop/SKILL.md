@@ -14,7 +14,8 @@ Confirmed assignment, repository, trusted base hash, unused branch and sibling p
 1. Verify remote ownership, `git status --short --branch`, `git worktree list --porcelain` and `git rev-parse --verify "$BASE^{commit}"`. Match the approved hash. Check for branch, path and assignment conflicts.
 2. With local write permission and validated values run `git worktree add -b "$BRANCH" "$TREE" "$BASE"`. Verify root, HEAD and clean status there. Keep edits, tests and outputs isolated there.
 3. Reproduce the failing criterion, make the narrow change and rerun with regressions. Inspect ignored and untracked files. Stage explicit paths only when authorized and inspect `git diff --cached --check` and the full staged diff.
-4. If authorized to commit, record full HEAD and compare the complete base-to-HEAD diff. Otherwise supply a patch and flag it as uncommitted.
+4. For storage changes design a versioned plan and test only on disposable data. Include the exact script digest, legacy read/write limits, retry and restore evidence. Leave target execution to the authorized operator.
+5. If authorized to commit, record full HEAD and compare the complete base-to-HEAD diff. Otherwise supply a patch and flag it as uncommitted.
 
 ## Boundaries
 

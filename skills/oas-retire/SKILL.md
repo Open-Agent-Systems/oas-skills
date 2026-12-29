@@ -11,7 +11,7 @@ Exact repository and registered worktree, expected branch and head, integration 
 
 ## Steps
 
-1. Start with a dry inventory via `git worktree list --porcelain`. Match physical roots and registration. Reject primary, locked, shared, symlinked, nested or ambiguous targets and any overlap in either direction with releases, deployment roots, backups or active directories.
+1. Start with a dry inventory via `git worktree list --porcelain`. Match physical roots and registration. Reject primary, locked, shared, symlinked, nested or ambiguous targets and any overlap in either direction with releases, deployment roots, backups, migration checkpoints, replay logs or active directories.
 2. Confirm all users and processes stopped, handoff accepted, no hold, no submodules or nested repositories. Inspect `git -C "$TREE" status --porcelain=v1 --ignored --untracked-files=all` and hidden index flags via `git -C "$TREE" ls-files -v`. Stop on edits, ignored files, unknown flags, sparse or assume-unchanged entries.
 3. Verify exact HEAD and branch against inventory and `git merge-base --is-ancestor "$HEAD_SHA" "$INTEGRATED"` against the trusted integration tip. Preserve the branch. Verify a separate backup including any required local state and rehearse recovery.
 4. Show exact target and consequences. With explicit deletion permission and exclusive access recheck all conditions immediately from outside the target. Run only `git worktree remove "$TREE"`. Verify absence from registration and filesystem and survival of protected paths and branch.

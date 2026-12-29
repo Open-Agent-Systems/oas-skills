@@ -10,7 +10,7 @@ from contextlib import contextmanager
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = tuple("oas-" + suffix for suffix in (
     "bootstrap", "claim", "develop", "review", "accept", "deploy", "release",
-    "maintain", "retire",
+    "maintain", "migrate", "retire",
 ))
 DIRECTORY = os.O_DIRECTORY | os.O_NOFOLLOW | os.O_RDONLY
 
@@ -78,9 +78,12 @@ def install(target, selected, apply):
                 pending.append(name)
                 print("plan", name)
                 continue
-            with directory(target / name) as fd:
-                if read_skill(fd) != data:
-                    raise ValueError(f"Conflict at {name}")
+            try:
+                with directory(target / name) as fd:
+                    if read_skill(fd) != data:
+                        raise ValueError("Content differs")
+            except (ValueError, OSError) as error:
+                raise ValueError(f"Conflict at {name}: {error}") from error
             print("unchanged", name)
         if apply:
             for name in pending:

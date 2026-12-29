@@ -13,7 +13,7 @@ Target root, audience, requested deliverable, write scope and known run or test 
 
 1. Confirm the root with the owner or `git rev-parse --show-toplevel`. Inspect existing instructions, indexes, tests and pending edits.
 2. Map existing paths first. Defaults are `docs/README.md`, `docs/architecture/README.md`, `docs/adr/ADR-0001-topic.md` and `docs/features/FEAT-0001-topic.md`. Check reserved numbers.
-3. Preview only missing material needed now. For the entry point give prerequisites, one safe command and expected output. For architecture describe components, data flow and trust boundaries. Record a decision only for a lasting tradeoff with options, consequences and revisit trigger. For a feature record goal, exclusions and observable examples.
+3. Preview only missing material needed now. For the entry point give prerequisites, one safe command and expected output. For architecture describe components, data flow and trust boundaries. Record a decision only for a lasting tradeoff with options, consequences and revisit trigger. Add a feature record for a new observable contract or multi-step handoff, with goal, exclusions and examples. Reuse existing criteria for unchanged behavior. For a persisted format change or backfill link a migration plan with version, coexistence, reconciliation and recovery evidence.
 4. Create approved files exclusively. Link them from the agreed index and exercise the example in a clean sandbox.
 
 ## Boundaries

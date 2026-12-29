@@ -11,10 +11,15 @@ Use any row independently with equivalent inputs supplied directly. Small fixes 
 | [oas-develop](../skills/oas-develop/SKILL.md) | 隔离开发与返工 · produce an isolated candidate |
 | [oas-review](../skills/oas-review/SKILL.md) | 独立评审 · return findings or sign-off |
 | [oas-accept](../skills/oas-accept/SKILL.md) | 验收 · compare observations with criteria |
+| [oas-migrate](../skills/oas-migrate/SKILL.md) | 规划并演练持久化变更 · rehearse migrations on disposable data |
 | [oas-deploy](../skills/oas-deploy/SKILL.md) | 部署与回退 · verify an environment rollout |
 | [oas-release](../skills/oas-release/SKILL.md) | 版本发布 · verify version and distributed bytes |
 | [oas-maintain](../skills/oas-maintain/SKILL.md) | 维护归档 · prove recovery |
 | [oas-retire](../skills/oas-retire/SKILL.md) | 安全回收 · assess disposable worktrees |
+
+涉及存量数据时，在开发阶段补充[迁移计划和证据](migrations/MIG-0001-title-key.md)，由独立评审和验收核实后再交给有目标环境授权的操作人。
+
+For persisted changes, prepare the [migration plan and evidence](migrations/MIG-0001-title-key.md) during development. Hand it to an authorized operator after independent review and acceptance.
 
 ## 配置 / Configure
 

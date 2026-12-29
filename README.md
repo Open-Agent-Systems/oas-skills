@@ -1,8 +1,8 @@
 # OAS Skills
 
-九个独立的开发技能，按需串联。只要能读取 Markdown 即可使用。
+十个独立的开发技能，按需串联。只要能读取 Markdown 即可使用。
 
-Nine standalone software delivery skills. Read one as Markdown or combine several through explicit handoffs.
+Ten standalone software delivery skills. Read one as Markdown or combine several through explicit handoffs.
 
 ## 快速开始 / Quick start
 
@@ -16,12 +16,17 @@ cd oas-skills
 python3 tools/skills.py
 python3 examples/bookmarks.py python
 python3 examples/rehearse.py
+python3 examples/migration.py
 python3 tests/check.py
 ```
 
-应看到 `validated 9`、两行 `Python Guide` 和 `Python Notes`、演练末尾 `PASS` 和测试 `OK`。演练在临时项目使用合成数据，模拟部署和发版，不连接服务。
+应看到 `validated 10`、两行 `Python Guide` 和 `Python Notes`、演练末尾 `PASS` 和测试 `OK`。演练在临时项目使用合成数据，模拟部署和发版，不连接服务。
 
-Expect `validated 9`, two titles (`Python Guide` and `Python Notes`), a final rehearsal `PASS` and test `OK`. The demo uses synthetic data, local Git and simulated deployment and publication.
+Expect `validated 10`, two titles (`Python Guide` and `Python Notes`), a final rehearsal `PASS` and test `OK`. The demo uses synthetic data, local Git and simulated deployment and publication.
+
+[MIG-0001 迁移演练](docs/migrations/MIG-0001-title-key.md) 使用 Python 自带的 SQLite，预期看到八个 `blocked` 和 `forward repair PASS`。只需迁移规划时可单装 `--skill oas-migrate`，不需要部署权限。
+
+The [MIG-0001 rehearsal](docs/migrations/MIG-0001-title-key.md) uses Python’s SQLite module. Expect eight `blocked` lines and `forward repair PASS`. For planning alone select `--skill oas-migrate` without deployment access.
 
 直接试用 [oas-review](skills/oas-review/SKILL.md)。“按该文件只读评审指定基线到候选提交的标题搜索，检查 URL 误匹配，列出证据与未测项。”提供实际两个完整 SHA 和验收条件。
 

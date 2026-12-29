@@ -11,7 +11,7 @@ User outcome, project and version scope, authoritative queue or ledger, identity
 
 ## Steps
 
-1. Search open, closed and in-flight records by behavior, aliases and paths. Check branches, reviews, active sessions and leases. Compare criteria and version ranges before merging similar titles.
+1. Search open, closed and in-flight records by behavior, aliases and paths. Check branches, reviews, active sessions and leases. For shared data changes check reserved migration IDs and other writers even across different feature names. Resolve collisions before assignment. Compare criteria and version ranges before merging similar titles.
 2. Reuse equivalent records. Split partial overlap into distinct criteria with dependency links. Verify completed work against the selected version.
 3. Claim via authorized atomic free-to-owned transition with expected revision, owner and time. Otherwise obtain single-writer coordination. Reread ownership and live attempts before starting. Key dispatches by record, scope and attempt.
 4. Track proposed → owned → active → review → verified → closed with evidence at applicable transitions. Record blockers and next owner. For transfer confirm previous owner stopped and successor accepted.

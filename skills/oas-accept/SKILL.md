@@ -14,7 +14,8 @@ Criteria, exclusions, selected hash or digest, review status, environment, appro
 1. Match clean checkout or artifact to full identity. Inspect commands and dependencies. Use disposable storage and synthetic data with external writes disabled.
 2. Map each criterion to inputs, expected output and exit status before running. Include success, boundary, negative control and regression cases.
 3. Run approved commands. Capture versions, exit codes and sanitized expected versus actual results. Check skips, side effects and stale outputs. Recheck identity and status.
-4. Distinguish failed assertions from blocked setup. Mark missing required review or unchecked criteria pending.
+4. For persisted changes compare pre/post keys and counts, empty values and query results. Exercise both client generations, competing runs, interruption, repeat execution and recovery with post-backup writes. Record the tested migration digest and gaps.
+5. Distinguish failed assertions from blocked setup. Mark missing required review or unchecked criteria pending.
 
 ## Boundaries
 
