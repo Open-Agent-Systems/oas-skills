@@ -1,0 +1,33 @@
+---
+name: oas-develop
+description: Use for scoped implementation or rework in a separate Git worktree.
+---
+
+# oas-develop
+
+## Inputs
+
+Confirmed assignment, repository, trusted base hash, unused branch and sibling path, edit scope and test command.
+
+## Steps
+
+1. Verify remote ownership, `git status --short --branch`, `git worktree list --porcelain` and `git rev-parse --verify "$BASE^{commit}"`. Match the approved hash. Check for branch, path and assignment conflicts.
+2. With local write permission and validated values run `git worktree add -b "$BRANCH" "$TREE" "$BASE"`. Verify root, HEAD and clean status there. Keep edits, tests and outputs isolated there.
+3. Reproduce the failing criterion, make the narrow change and rerun with regressions. Inspect ignored and untracked files. Stage explicit paths only when authorized and inspect `git diff --cached --check` and the full staged diff.
+4. If authorized to commit, record full HEAD and compare the complete base-to-HEAD diff. Otherwise supply a patch and flag it as uncommitted.
+
+## Boundaries
+
+Preserve other checkouts, shared stash and live data. Inspect hooks before use. No implicit push, merge or cleanup.
+
+## Handoff
+
+Send base, path, branch, candidate identity, paths, evidence and risks for independent review.
+
+## Acceptance
+
+Scope matches assignment. Tests cover the original failure and status accounts for every edit.
+
+## Recovery
+
+Inspect registrations before retrying partial creation. Preserve unexpected changes. Rework only the confirmed candidate and request fresh review.
