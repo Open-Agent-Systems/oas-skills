@@ -17,6 +17,10 @@ description: Use when planning or performing an authorized rollout of an accepte
 
 **示例**　书签服务探针返回错误标题时暂停切流；若已有新书签，先保护这些写入，再评估回放或修复。
 
+**会话演练**　用已验收制品摘要匹配目标环境授权。先用隔离项目验证标题和全文、跨项目拒绝与健康指标。权限泄漏立即停止扩量，核对旧版可读性再恢复。
+
+**交接字段**　任务号、尝试号、候选、授权范围、实现者、独评者、验收人、条件号、预期、实测、证据目录、决定、下一责任人、返工上限。只填适用项。证据缺失暂停，超限交协调者。
+
 ## Inputs
 
 Target identity, approved window and operations, accepted commit and artifact digest, current version, rollout, health and restore commands, thresholds and operator.

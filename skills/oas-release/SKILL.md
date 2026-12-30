@@ -18,6 +18,10 @@ description: Use to prepare or publish a versioned release from an explicitly se
 
 **示例**　书签客户端新版本要求 MIG-0001 时，写明前置条件；发布应用不代表获准修改数据库。
 
+**会话演练**　按候选核对测试、标签、包版本、稳定指南、许可与署名。草稿单列。渠道已有同名不同摘要即停，获准公开后重新下载验摘要，部署另记。
+
+**交接字段**　任务号、尝试号、候选、授权范围、实现者、独评者、验收人、条件号、预期、实测、证据目录、决定、下一责任人、返工上限。只填适用项。证据缺失暂停，超限交协调者。
+
 ## Inputs
 
 Repository, exact commit, version policy, channel, reviewer and test evidence, build recipe, publication permissions and withdrawal plan.

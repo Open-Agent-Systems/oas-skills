@@ -56,3 +56,9 @@ Record `git rev-parse HEAD` and back up the target. Verify the remote and use `g
 Original material in this repository uses the [MIT License](LICENSE). Retain the copyright and English permission notices in all copies or substantial portions. Each `SKILL.md` includes the full license at the end. Keep it when copying a skill separately. Third-party dependencies and downstream authors’ own work retain their respective terms. The Chinese translation is for reference only.
 
 [简体中文](README.md) · [MIT License](LICENSE) · [Chinese reference translation](docs/LICENSE.zh-CN.md)
+
+## Offline rehearsal
+
+Use this repository alone. No Python, network or client installation is needed for the manual path. Keep the license, pin a full revision or manifest digest and respect host rules. Read-only planning stops before assignment. A small local fix may be self-checked if allowed. Unknown risk or a permission change requires independent read-only review and separate acceptance. In project A, title search for 检索 returns the first three sessions. Full text adds 整理周报. Denied project B yields no metadata. Preserve the failed C1 evidence and review C2 again. Stop on missing evidence or authority. These examples simulate roles and cannot enforce access.
+
+[Open the local example](examples/session-search/handoff.md).

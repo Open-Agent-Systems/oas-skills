@@ -17,6 +17,10 @@ description: Use before assigning or resuming a requirement to detect duplicates
 
 **示例**　发现“标题筛选”已有负责人，即使租约到期也先确认是否仍在开发，不能仅凭沉默重新派发。
 
+**会话演练**　询问 S-01 进度只读台账。要执行时按项目与条件查重，核对尝试号再登记唯一实现者。版本冲突重读，重复请求返回既有记录。
+
+**交接字段**　任务号、尝试号、候选、授权范围、实现者、独评者、验收人、条件号、预期、实测、证据目录、决定、下一责任人、返工上限。只填适用项。证据缺失暂停，超限交协调者。
+
 ## Inputs
 
 User outcome, project and version scope, authoritative queue or ledger, identity and allowed writes.

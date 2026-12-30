@@ -17,6 +17,10 @@ description: Use when testing a selected revision against observable requirement
 
 **示例**　书签搜索 `地图` 应返回“城市地图”，仅网址包含的 `example.org` 和空查询应无输出。
 
+**会话演练**　高风险 S-02 要求独评人与实现者分离。验收人重读候选和尝试号，逐项对照 E2。C1 旧批准失效。冲突重读，重复决定只返回原结果。无事务只准单人串行登记，注明并发未证。
+
+**交接字段**　任务号、尝试号、候选、授权范围、实现者、独评者、验收人、条件号、预期、实测、证据目录、决定、下一责任人、返工上限。只填适用项。证据缺失暂停，超限交协调者。
+
 ## Inputs
 
 Criteria, exclusions, selected hash or digest, review status, environment, approved commands and fixtures.

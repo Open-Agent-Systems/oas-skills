@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import re
+import json
 import shutil
 import subprocess
 import sys
@@ -123,6 +124,41 @@ class Installation(unittest.TestCase):
         entry.symlink_to(ROOT / "skills/oas-develop/SKILL.md")
         self.invoke("--target", self.dest, "--apply", fail=True)
         self.assertFalse(list(self.dest.iterdir()))
+
+
+class SearchHandoff(unittest.TestCase):
+    def setUp(self):
+        folder = ROOT / "examples/session-search"
+        self.rows = json.loads((folder / "rounds.json").read_text())
+        self.notes = (folder / "handoff.md").read_text()
+
+    def validate(self, rows):
+        self.assertEqual(len(rows), 2)
+        for n, row in enumerate(rows, 1):
+            self.assertEqual((row["task"], row["attempt"], row["candidate"]),
+                             ("S-02", n, f"C{n}"))
+            self.assertEqual((row["scope"], row["condition"]), ("A", "S-01"))
+            self.assertEqual(row["evidence"], f"E{n}")
+            self.assertIn(row["evidence"] + " ·", self.notes)
+            self.assertEqual(len({row[k] for k in ("owner", "reviewer", "acceptor")}), 3)
+            self.assertEqual(row["expected"], 3)
+            if n == 1:
+                self.assertEqual(row["actual"], 4)
+                self.assertEqual(row["verdict"], "return")
+                self.assertIsNone(row["approved"])
+                self.assertEqual(row["next"], rows[1]["owner"])
+            else:
+                self.assertEqual(row["actual"], row["expected"])
+                self.assertEqual(row["verdict"], "accepted")
+                self.assertEqual(row["approved"], [n, row["candidate"]])
+
+    def test_rework(self):
+        self.validate(self.rows)
+        for key, value in (("approved", [1, "C1"]), ("reviewer", "林舟"),
+                           ("scope", "B"), ("evidence", ""), ("actual", 4),
+                           ("candidate", "C1"), ("attempt", 1)):
+            with self.subTest(key=key), self.assertRaises(AssertionError):
+                self.validate([self.rows[0], {**self.rows[1], key: value}])
 
 
 class Documentation(unittest.TestCase):

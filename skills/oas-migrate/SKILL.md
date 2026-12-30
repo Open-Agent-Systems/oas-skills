@@ -18,6 +18,10 @@ description: Plan and rehearse a persistent schema change, backfill or data conv
 
 **示例**　MIG-0001 新增可空 `title_key`。旧版改标题后旧键可能非空但过期，先按原标题读，停写核对后再重算并切换。
 
+**会话演练**　标题扫描无需迁移。持久索引另审授权，演练空库、存量升级、中断重跑、并发改名与撤权清索引。恢复前验证新写入可保留，无法证明就停。
+
+**交接字段**　任务号、尝试号、候选、授权范围、实现者、独评者、验收人、条件号、预期、实测、证据目录、决定、下一责任人、返工上限。只填适用项。证据缺失暂停，超限交协调者。
+
 ## Inputs
 
 Change goal, affected stores and writers, supported application versions, approved source revision and ordered migration bytes, sanitized fixture, invariants, downtime and loss limits. Mark missing facts as open. Never request credentials or a production export.

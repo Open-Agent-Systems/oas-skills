@@ -1,0 +1,37 @@
+[
+  {
+    "task": "S-02",
+    "attempt": 1,
+    "candidate": "C1",
+    "owner": "林舟",
+    "reviewer": "陈禾",
+    "acceptor": "许宁",
+    "scope": "A",
+    "condition": "S-01",
+    "expected": 3,
+    "actual": 4,
+    "evidence": "E1",
+    "verdict": "return",
+    "next": "林舟",
+    "approved": null
+  },
+  {
+    "task": "S-02",
+    "attempt": 2,
+    "candidate": "C2",
+    "owner": "林舟",
+    "reviewer": "陈禾",
+    "acceptor": "许宁",
+    "scope": "A",
+    "condition": "S-01",
+    "expected": 3,
+    "actual": 3,
+    "evidence": "E2",
+    "verdict": "accepted",
+    "next": "结束",
+    "approved": [
+      2,
+      "C2"
+    ]
+  }
+]

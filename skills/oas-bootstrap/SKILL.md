@@ -17,6 +17,10 @@ description: Use when starting a project or introducing lightweight engineering 
 
 **示例**　书签新增按标题搜索，可在 `docs/features/FEAT-0001-topic.md` 写明只搜标题、空查询无结果。修正文案错字无需新建记录。
 
+**会话演练**　核对技能来源、版本、文件摘要、工具白名单、授权人与失效时间。试读会话指南，无发现能力则手动提供文本，不自动安装。
+
+**交接字段**　任务号、尝试号、候选、授权范围、实现者、独评者、验收人、条件号、预期、实测、证据目录、决定、下一责任人、返工上限。只填适用项。证据缺失暂停，超限交协调者。
+
 ## Inputs
 
 Target root, audience, requested deliverable, write scope and known run or test commands.

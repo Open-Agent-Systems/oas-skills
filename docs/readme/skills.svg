@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-labelledby="title desc">
+<title id="title">在工作台检索历史会话</title><desc id="desc">查重认领后在独立工作树实现。独立评审可要求返工。通过后按条件验收，再交接并另行决定是否回收。</desc>
+<defs>
+ <marker id="arrow" orient="auto-start-reverse" markerWidth="7" markerHeight="7" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#565c66"/></marker>
+ <marker id="back" orient="auto" markerWidth="7" markerHeight="7" refX="5" refY="3"><path d="M0 0L6 3L0 6Z" fill="#b52334"/></marker>
+</defs>
+<style>text{font:18px system-ui,'PingFang SC','Microsoft YaHei',sans-serif;fill:#30343b}.head{font-size:22px;font-weight:650}.red{font-weight:600;fill:#b52334}.small{font-size:17px;fill:#505660}</style>
+<rect width="900" height="420" fill="white" rx="12" stroke="#d9dde2" stroke-width="2"/>
+<rect x="26" y="22" width="5" height="24" fill="#b52334"/>
+<text x="44" y="42" class="head" text-anchor="start">在工作台检索历史会话</text>
+<text x="874" y="41" class="small" text-anchor="end">任务 #017   /   一种协作示例</text>
+<rect x="26" y="68" width="244" height="108" rx="9" fill="#f6f7f9" stroke="#e3e6ea"/>
+<text x="44" y="100" class="head" text-anchor="start">查重与认领</text>
+<text x="44" y="128" class="red" text-anchor="start">oas-claim</text>
+<text x="44" y="156" class="small" text-anchor="start">编号 · 负责人 · 验收条件</text>
+<rect x="328" y="68" width="244" height="108" rx="9" fill="#f6f7f9" stroke="#e3e6ea"/>
+<text x="346" y="100" class="head" text-anchor="start">隔离实现</text>
+<text x="346" y="128" class="red" text-anchor="start">oas-develop</text>
+<text x="346" y="156" class="small" text-anchor="start">基线与候选 SHA · 回归结果</text>
+<rect x="630" y="68" width="244" height="108" rx="9" fill="#f6f7f9" stroke="#e3e6ea"/>
+<text x="648" y="100" class="head" text-anchor="start">独立只读评审</text>
+<text x="648" y="128" class="red" text-anchor="start">oas-review</text>
+<text x="648" y="156" class="small" text-anchor="start">复现位置 · 结论 · 未测项</text>
+<path d="M271 122 H324" fill="none" stroke-width="2" stroke="#565c66" marker-end="url(#arrow)"/>
+<path d="M573 122 H626" fill="none" stroke-width="2" stroke="#565c66" marker-end="url(#arrow)"/>
+<path d="M680 177 V220 H450 V181" fill="none" stroke-width="2" stroke="#b52334" marker-end="url(#back)"/>
+<text x="565" y="210" class="red" text-anchor="middle">需修改 · 新版本重审</text>
+<path d="M816 177 V259" fill="none" stroke-width="2" stroke="#565c66" marker-end="url(#arrow)"/>
+<text x="803" y="232" class="" text-anchor="end">评审通过</text>
+<rect x="630" y="264" width="244" height="108" rx="9" fill="#f6f7f9" stroke="#e3e6ea"/>
+<text x="648" y="296" class="head" text-anchor="start">按条件验收</text>
+<text x="648" y="324" class="red" text-anchor="start">oas-accept</text>
+<text x="648" y="352" class="small" text-anchor="start">预期与实测 · 退出码</text>
+<rect x="328" y="264" width="244" height="108" rx="9" fill="#fff6f6" stroke="#efc5ca"/>
+<text x="346" y="296" class="head" text-anchor="start">人工确认交接</text>
+<text x="346" y="324" class="red" text-anchor="start">核对整合与备份</text>
+<text x="346" y="352" class="small" text-anchor="start">记录接手人和保留要求</text>
+<rect x="26" y="264" width="244" height="108" rx="9" fill="#f6f7f9" stroke="#e3e6ea"/>
+<text x="44" y="296" class="head" text-anchor="start">可选回收</text>
+<text x="44" y="324" class="red" text-anchor="start">oas-retire</text>
+<text x="44" y="352" class="small" text-anchor="start">另获授权 · 不明确就保留</text>
+<path d="M629 319 H576" fill="none" stroke-width="2" stroke="#565c66" marker-end="url(#arrow)"/>
+<path d="M327 319 H274" fill="none" stroke-width="2" stroke="#565c66" marker-end="url(#arrow)"/>
+<text x="450" y="402" class="small" text-anchor="middle">验收通过才交接。失败时保留证据，环境受阻时先补齐条件。</text>
+</svg>

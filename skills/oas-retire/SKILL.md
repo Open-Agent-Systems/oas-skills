@@ -18,6 +18,10 @@ description: Use when evaluating safe removal of obsolete development worktrees 
 
 **示例**　书签测试工作树含未知文件时，即使分支已合入也必须保留。
 
+**会话演练**　确认旧候选的失败证据已归档且不被活动任务引用。核对临时目录归属与删除授权，不动共享缓存、其他工作树或真实会话。
+
+**交接字段**　任务号、尝试号、候选、授权范围、实现者、独评者、验收人、条件号、预期、实测、证据目录、决定、下一责任人、返工上限。只填适用项。证据缺失暂停，超限交协调者。
+
 ## Inputs
 
 Exact repository and registered worktree, expected branch and head, integration ref, protected path inventory, owner clearance, retention and removal authority.

@@ -17,6 +17,10 @@ description: Use for scoped implementation or rework in a separate Git worktree.
 
 **示例**　先证明网址中的 `python` 导致误命中，再限定只匹配标题，回归空查询和中文查询。
 
+**会话演练**　低风险小修可按宿主规则定向自验。S-02 涉及可见范围，由原实现者保留 C1 失败证据，修复字段后换 C2，重跑标题与全文并同步用户指南。提交前核对授权、许可和署名。
+
+**交接字段**　任务号、尝试号、候选、授权范围、实现者、独评者、验收人、条件号、预期、实测、证据目录、决定、下一责任人、返工上限。只填适用项。证据缺失暂停，超限交协调者。
+
 ## Inputs
 
 Confirmed assignment, repository, trusted base hash, unused branch and sibling path, edit scope and test command.

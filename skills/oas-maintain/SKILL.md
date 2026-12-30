@@ -17,6 +17,10 @@ description: Use for periodic maintenance, ownership transfer or archival of com
 
 **示例**　书签功能验收后，可恢复 Git 备份并核对提交和文件摘要。通过后仍不能据此删除开发工作树。
 
+**会话演练**　交接会话索引维护人、授权到期、兼容窗口与脱敏证据位置。保留失败轮次和新轮次，抽查 E1、E2 能分别复读，注明未实测项。
+
+**交接字段**　任务号、尝试号、候选、授权范围、实现者、独评者、验收人、条件号、预期、实测、证据目录、决定、下一责任人、返工上限。只填适用项。证据缺失暂停，超限交协调者。
+
 ## Inputs
 
 Scope, retention policy, owners, open obligations, trusted archive destination, access restrictions and restore method.

@@ -17,6 +17,10 @@ description: Use for independent read-only review and verification of fixes befo
 
 **示例**　用 `python` 检查是否把仅网址含该词的“城市地图”列入结果；若是，要求只匹配标题并补回归用例。
 
+**会话演练**　对 S-02 先查跨项目同名项是否进入计数，再查正文定位与撤权。C1 标题返回四条就附条件号和复现步骤退回原作者。C2 重新核对全部差异。没有隔离只做静态检查，实测留空并阻断。
+
+**交接字段**　任务号、尝试号、候选、授权范围、实现者、独评者、验收人、条件号、预期、实测、证据目录、决定、下一责任人、返工上限。只填适用项。证据缺失暂停，超限交协调者。
+
 ## Inputs
 
 Base and selected full commit, trusted source, criteria, allowed inspection methods and author identity.
