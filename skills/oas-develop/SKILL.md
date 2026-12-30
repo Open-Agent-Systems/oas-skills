@@ -5,6 +5,18 @@ description: Use for scoped implementation or rework in a separate Git worktree.
 
 # oas-develop
 
+## 隔离开发与返工
+
+确认任务归属、仓库、可信基线 `BASE`、未占用的分支 `BRANCH` 和同级路径 `TREE`、允许修改的范围及测试命令。
+
+1. 检查远端、工作区状态、工作树登记、钩子及基线完整 SHA。确认分支、路径和任务均无冲突。
+2. 获本地写入授权并核实参数后，执行 `git worktree add -b "$BRANCH" "$TREE" "$BASE"`。在新工作树确认根目录、HEAD 和干净状态，隔离修改、测试和输出。
+3. 先复现失败，再最小修改并回归。数据变更只用临时数据，附迁移摘要、旧版读写限制、重试和恢复证据。检查忽略和未跟踪文件，只暂存获准路径，核查全部暂存差异。
+
+**交接与异常处理**　获准提交后交接基线、分支、路径、完整候选 SHA、差异、证据和风险，否则标明补丁未提交。保留他人工作、共享暂存栈和真实数据，不擅自推送、合并或清理。创建中断先查登记，返工后重新评审。
+
+**示例**　先证明网址中的 `python` 导致误命中，再限定只匹配标题，回归空查询和中文查询。
+
 ## Inputs
 
 Confirmed assignment, repository, trusted base hash, unused branch and sibling path, edit scope and test command.

@@ -5,6 +5,19 @@ description: Plan and rehearse a persistent schema change, backfill or data conv
 
 # oas-migrate
 
+## 规划与演练数据迁移
+
+仅在设计阶段或获准的临时环境使用。收集变更目标、存储和写入方、支持版本、源提交和有序脚本、脱敏样本、必须保持的条件、停机与损失上限。缺项标明待确认，不索要凭据或生产导出。
+
+1. 复用需求记录，长期取舍才补决策。迁移计划写明负责人、目标类型、前置版本、唯一编号、摘要、预算和停止条件。
+2. 比对清单、已执行记录和实际结构。重号、缺号、版本或摘要不符、部分执行情况不明就停止。已执行项也要核验结果，纠错用新版本。
+3. 优先新增兼容字段，约定新旧读写、回填期间的增量捕获和最后停写核对。旧客户端退出且回退窗口结束后，清理仍须另行批准。
+4. 先把备份恢复到空位置，检查来源、完整性、行数、查询和耗时。记录写入进度，在锁内复查记录，演练分批、检查点、原子记账、中断、并发和旧版写入。核对切换前后的主键、空值、重复、总量和查询，逐笔解释增量。
+
+**交接与异常处理**　交接版本摘要、兼容期限、备份与恢复证明、重试与回放方式、核对结果、停止阈值、切换与回退顺序、待审批项和接手人。缺样本只交计划。有差异先停，核清局部影响后才从验证过的检查点恢复。有新增写入或无法排除时禁止直接覆盖，保留增量，另行审批回放或向前修复。演练通过仍不允许真实切换或删除。
+
+**示例**　MIG-0001 新增可空 `title_key`。旧版改标题后旧键可能非空但过期，先按原标题读，停写核对后再重算并切换。
+
 ## Inputs
 
 Change goal, affected stores and writers, supported application versions, approved source revision and ordered migration bytes, sanitized fixture, invariants, downtime and loss limits. Mark missing facts as open. Never request credentials or a production export.

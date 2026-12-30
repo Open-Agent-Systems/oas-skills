@@ -5,6 +5,18 @@ description: Use when starting a project or introducing lightweight engineering 
 
 # oas-bootstrap
 
+## 建立项目入口
+
+新建或接手项目时，先明确根目录、读者、交付目标、可写范围和已知运行命令。
+
+1. 用 `git rev-parse --show-toplevel` 或向负责人确认根目录，检查已有约定、索引、测试与未提交修改。
+2. 先复用项目目录和编号。入口写前提、命令和预期结果，架构页说明组件、数据流与信任边界。新行为或多步交接才补 FEAT，影响长期选择的取舍才补 ADR，数据变更另记版本、兼容、核对与恢复计划。
+3. 预览必要变更，获准后只新建缺失文件，更新约定索引，在干净沙箱中复现。不可在父目录初始化仓库或擅建远端。
+
+**交接与异常处理**　交付路径、变更、验证结果和待核实项。确认新人能找到入口并复现，链接有效。遇到同名文件先比较，失败保留诊断，仅在获准后撤销自己的改动。
+
+**示例**　书签新增按标题搜索，可在 `docs/features/FEAT-0001-topic.md` 写明只搜标题、空查询无结果。修正文案错字无需新建记录。
+
 ## Inputs
 
 Target root, audience, requested deliverable, write scope and known run or test commands.

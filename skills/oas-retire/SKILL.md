@@ -5,6 +5,19 @@ description: Use when evaluating safe removal of obsolete development worktrees 
 
 # oas-retire
 
+## 安全回收开发工作树
+
+交接完成后，取得仓库和工作树 `TREE`、预期分支及提交 `HEAD_SHA`、整合版本 `INTEGRATED`、保护目录清单、负责人确认、保留要求和删除授权。
+
+1. 先用 `git worktree list --porcelain` 核对登记与物理路径。主工作树、锁定、共享、符号链接、嵌套或不明确的目标一律保留。目标与发布、部署、备份、迁移检查点、回放日志或活跃目录重合或相互包含也须保留。
+2. 确认所有使用者和进程已停止，无保留要求、子模块或嵌套仓库。用 `git -C "$TREE" status --porcelain=v1 --ignored --untracked-files=all` 和 `git -C "$TREE" ls-files -v` 检查改动、忽略项和索引标记。发现任何改动、未跟踪文件、忽略文件、未知标记、稀疏检出或假定未变的条目，立即停止回收。
+3. 核实分支与 HEAD，用 `git merge-base --is-ancestor "$HEAD_SHA" "$INTEGRATED"` 验证已整合。单独备份所需状态并试恢复。
+4. 展示目标与影响。明确获准且独占后，从目标外再次检查全部前提，仅用 `git worktree remove "$TREE"` 移除。确认登记和路径均已消失，分支及保护内容仍在。
+
+**交接与异常处理**　交接路径、保留或移除理由、提交、整合与备份证明、恢复负责人。情况不明就保留，不强制、递归删除、批量清理或删分支。登记和路径都不存在则无需操作。移除中断时冻结清理，分别查登记和文件，获准后用保留分支及备份恢复到新位置。
+
+**示例**　书签测试工作树含未知文件时，即使分支已合入也必须保留。
+
 ## Inputs
 
 Exact repository and registered worktree, expected branch and head, integration ref, protected path inventory, owner clearance, retention and removal authority.

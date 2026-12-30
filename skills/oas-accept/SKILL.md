@@ -5,6 +5,18 @@ description: Use when testing a selected revision against observable requirement
 
 # oas-accept
 
+## 按条件验收
+
+准备验收条件及排除项、选定提交或产物摘要、评审状态、环境、允许的命令和测试数据。
+
+1. 核对干净副本或产物身份，检查命令和依赖。仅用临时存储和合成数据，关闭对外写入。
+2. 事先列出正常、边界、反例和回归输入的预期输出与退出码。运行后记录版本、实际结果和脱敏证据，排查跳过项、残留输出、副作用和版本变化。
+3. 数据变更须比较前后键值、行数、空值和查询，覆盖新旧客户端、并发、中断、重跑与新增写入后的恢复，记录迁移摘要。
+
+**交接与异常处理**　交接版本、环境、复现步骤、结果对照和结论。区分断言失败与环境受阻。必要检查和独立评审齐全才通过，不授予部署权限。不改产品或放宽预期，保留首次失败，重试前重置临时数据，换版本后重新评审和复验。
+
+**示例**　书签搜索 `地图` 应返回“城市地图”，仅网址包含的 `example.org` 和空查询应无输出。
+
 ## Inputs
 
 Criteria, exclusions, selected hash or digest, review status, environment, approved commands and fixtures.

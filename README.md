@@ -1,48 +1,41 @@
 # OAS Skills
 
-十个独立的开发技能，按需串联。只要能读取 Markdown 即可使用。
+[English](README.en.md) · [MIT 英文原文](LICENSE) · [中文参考译文](docs/LICENSE.zh-CN.md)
 
-Ten standalone software delivery skills. Read one as Markdown or combine several through explicit handoffs.
+给开发者和智能体用的十个独立技能，覆盖从需求认领、隔离开发到验收、部署和回收的常见任务。可以直接读 Markdown，也可以把文件交给支持技能的客户端。无需安装其他 OAS 项目。
 
-## 许可 / License
+**只想评审一次？** 打开 [oas-review](skills/oas-review/SKILL.md)，提供基线和候选的完整提交 SHA、验收条件及允许的检查方式。例如，“只读检查书签搜索是否误匹配 URL，列出证据和未测项。”也可先看[十个技能的选用与交接](docs/README.md)。
 
-本仓原创内容采用 [MIT 许可证](LICENSE)。复制全部或实质部分时，请保留版权和许可声明。每个 `SKILL.md` 末尾均附完整许可，单独复制时也请保留。第三方依赖和下游项目自写内容的许可不受影响。
+## 快速开始
 
-Original material in this repository uses the [MIT License](LICENSE). Retain the copyright and permission notices in all copies or substantial portions. Each `SKILL.md` includes the full license at the end. Keep it when copying a skill separately. Third-party dependencies and downstream authors’ own work retain their respective terms.
-
-## 快速开始 / Quick start
-
-从空的工作目录运行。只读技能无需安装。以下可选工具使用 Python 3.9+ 标准库、macOS 或 Linux，演练还需要 Git 2.28+。
-
-Start in an empty working directory. Reading a skill requires no installation. Optional tools use Python 3.9+ on macOS or Linux with no packages. The rehearsal needs Git 2.28+.
+在 macOS 或 Linux 的空目录运行。需要 Python 3.9+ 标准库和 Git。前四行即可验证技能并试搜书签。
 
 ```sh
 git clone https://github.com/Open-Agent-Systems/oas-skills.git
 cd oas-skills
 python3 tools/skills.py
 python3 examples/bookmarks.py python
+```
+
+应看到 `validated 10`，随后输出 `Python Guide` 和 `Python Notes`。其中一条书签的 URL 也包含 `python`，但标题是“城市地图”，所以不会命中。
+
+### 在临时项目中演练
+
+在仓库根目录继续运行。工作树演练需要 Git 2.28+，数据迁移演练使用 Python 自带的 SQLite。两者都用合成数据，不会部署、发版或连接真实服务。
+
+```sh
 python3 examples/rehearse.py
 python3 examples/migration.py
 python3 tests/check.py
 ```
 
-应看到 `validated 10`、两行 `Python Guide` 和 `Python Notes`、演练末尾 `PASS` 和测试 `OK`。演练在临时项目使用合成数据，模拟部署和发版，不连接服务。
+- [个人书签库](docs/features/FEAT-0001-title-search.md) 会模拟重复认领、评审交接、验收和恢复，最后输出 `PASS`。
+- [MIG-0001 迁移](docs/migrations/MIG-0001-title-key.md) 会主动触发八次 `blocked`，最后应看到 `forward repair PASS`。演练结果不能替代真实操作的授权和验证。
+- 测试通过时显示 `OK`。
 
-Expect `validated 10`, two titles (`Python Guide` and `Python Notes`), a final rehearsal `PASS` and test `OK`. The demo uses synthetic data, local Git and simulated deployment and publication.
+## 可选安装
 
-[MIG-0001 迁移演练](docs/migrations/MIG-0001-title-key.md) 使用 Python 自带的 SQLite，预期看到八个 `blocked` 和 `forward repair PASS`。只需迁移规划时可单装 `--skill oas-migrate`，不需要部署权限。
-
-The [MIG-0001 rehearsal](docs/migrations/MIG-0001-title-key.md) uses Python’s SQLite module. Expect eight `blocked` lines and `forward repair PASS`. For planning alone select `--skill oas-migrate` without deployment access.
-
-直接试用 [oas-review](skills/oas-review/SKILL.md)。“按该文件只读评审指定基线到候选提交的标题搜索，检查 URL 误匹配，列出证据与未测项。”提供实际两个完整 SHA 和验收条件。
-
-Try [oas-review](skills/oas-review/SKILL.md) with two full commit IDs and your criteria. “Follow this file to review title search from the supplied base to candidate read-only. Check for URL matches and list evidence and gaps.”
-
-## 可选安装 / Optional installation
-
-下例只写新建的临时目录，保留它供检查。改用自己的目标时先确认授权，使用独立于本仓的现有绝对物理目录。去掉 `--skill` 选择全部，重复该参数可选多个。
-
-This leaves a fresh temporary directory for inspection. For real use choose an authorized, existing physical directory outside this checkout. Omit `--skill` for all or repeat it for a subset.
+下例打印并保留一个临时目录，依次预览、单装评审技能、全量安装、重跑。最后应看到十行 `unchanged`。
 
 ```sh
 (
@@ -57,16 +50,20 @@ This leaves a fresh temporary directory for inspection. For real use choose an a
 )
 ```
 
-默认预览，只有 `--apply` 才安装。相同内容跳过，冲突整批预检失败。只用可信且无并发写入的本地目录。工具拒绝符号链接路径、上级跳转和源码目录重叠。不提供事务回滚，中断后检查残留，先备份再手动移走确认属于该次安装的不完整目录，重新预览。
+- 只有 `--apply` 会写入技能。重复 `--skill` 可选多个，省略则选全部。只做迁移规划时可选 `--skill oas-migrate`。
+- 实际安装请选择有写入授权、已存在且独占的本地目录，使用绝对物理路径。不要使用符号链接、上级跳转，目标目录与源码目录也不能互相包含。
+- 内容相同会跳过。发现冲突时整批预检失败，已有定制不会被覆盖。写入中断可能留下部分文件。先备份，再移走确认属于这次安装的残留目录，重新预览。
 
-Preview is the default. Only `--apply` writes skills. Identical entries are skipped and conflicts block the batch in preflight. Use trusted local directories with exclusive access. Symlink paths, parent traversal and checkout overlap are rejected. Writes are not transactional. After interruption inspect leftovers, back up and move aside only confirmed partial installs, then preview again.
+## 升级与贡献
 
-## 选择和升级 / Selection and upgrades
+记录 `git rev-parse HEAD` 并备份目标。核对远端，在干净副本中执行 `git pull --ff-only` 或选定审核过的提交。先安装到空目录，与旧版比较后手工合并定制，保留许可声明并复验。回退时使用已验证的备份。
 
-[流程与配置 / Workflow and configuration](docs/README.md) · [个人书签库 / Bookmark Library](docs/features/FEAT-0001-title-search.md)
+贡献请提交范围明确的 PR，附上检查结果及失败案例，勿包含密钥或真实数据。
 
-升级前记录 `git rev-parse HEAD`，备份目标，核对远端后在干净副本用 `git pull --ff-only` 或选择已审核的完整提交。先安装到空目录，对比并手动合并定制，再复验。回退用已验证备份。贡献请提交小范围 PR，附上述检查和失败案例，勿含密钥或真实数据。
+可选配套项目与源码 · [OAS Standards](https://github.com/Open-Agent-Systems/oas-standards) · [OAS Design](https://github.com/Open-Agent-Systems/oas-design) · [OAS Skills](https://github.com/Open-Agent-Systems/oas-skills)
 
-Record `git rev-parse HEAD` and back up the target. Verify the remote and use `git pull --ff-only` in a clean checkout or select a reviewed commit. Install into a fresh directory, compare and manually merge customizations, then retest. Restore the verified backup to roll back. Contribute focused pull requests with the checks above and a failure case. Exclude credentials and real data.
+## 许可证
 
-可选协作 / Optional companions only · [OAS Standards](https://github.com/Open-Agent-Systems/oas-standards) · [OAS Design](https://github.com/Open-Agent-Systems/oas-design) · [OAS Skills](https://github.com/Open-Agent-Systems/oas-skills)
+本仓原创内容采用 MIT 许可证。分发副本或实质性部分时，请保留版权和英文许可声明。每个 `SKILL.md` 末尾均附完整英文原文。中文译文仅供参考，第三方依赖和下游自写内容的许可不变。
+
+[English](README.en.md) · [MIT 英文原文](LICENSE) · [中文参考译文](docs/LICENSE.zh-CN.md)

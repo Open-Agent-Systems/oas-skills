@@ -12,13 +12,13 @@ Run `python3 examples/migration.py` from the root. The [script](../../examples/m
 
 | 检查 / Check | 预期 / Expected |
 | --- | --- |
-| 基线 / Baseline | Empty ledger, four rows with stable IDs including empty text and SQL NULL |
-| 版本 / Version | MIG-0001, SHA-256 of the two UTF-8 statements joined by semicolon and LF, no trailing LF |
-| 变更 / Change | Add nullable `title_key`, backfill `lower(trim(title))`, preserve all titles |
-| 重试 / Retry | One immediate transaction including the ledger entry. Interrupted DDL rolls back. Verified retry prints `4 rows, retry unchanged` |
-| 恢复 / Recovery | Test a fresh restore and integrity check. With writers paused and no business changes, restore baseline and reapply |
-| 增量 / Delta | One legacy edit, one legacy insert and one new insert. Six rows, search for `python` returns IDs 5 and 6 |
-| 止损 / Stop | Zero unexplained changes. Abort on any mismatch. Never replace newer data with the old snapshot |
+| 基线 / Baseline | 迁移记录为空，四行含空字符串和 NULL。 Empty ledger, four rows with stable IDs including empty text and SQL NULL |
+| 版本 / Version | 两条 UTF-8 语句用分号加换行符 LF 连接，末尾不加 LF，计算 SHA-256。 MIG-0001, SHA-256 of the two UTF-8 statements joined by semicolon and LF, no trailing LF |
+| 变更 / Change | 新增可空列 `title_key`，用 `lower(trim(title))` 回填，保留原标题。 Add nullable `title_key`, backfill `lower(trim(title))`, preserve all titles |
+| 重试 / Retry | 结构变更和记录同一事务提交，中断回滚，重试应显示 `4 rows, retry unchanged`。 One immediate transaction including the ledger entry. Interrupted DDL rolls back. Verified retry prints `4 rows, retry unchanged` |
+| 恢复 / Recovery | 先在新库试恢复并校验完整性，停写且无业务变更时才恢复基线并重跑。 Test a fresh restore and integrity check. With writers paused and no business changes, restore baseline and reapply |
+| 增量 / Delta | 旧版改一行、增一行，新版增一行，共六行，`python` 命中 5 和 6。 One legacy edit, one legacy insert and one new insert. Six rows, search for `python` returns IDs 5 and 6 |
+| 止损 / Stop | 出现无法解释的差异立即停止，禁止用旧快照覆盖新数据。 Zero unexplained changes. Abort on any mismatch. Never replace newer data with the old snapshot |
 
 预期四行原数据（含空字符串和 NULL）完整保留。中断后回滚，再次执行跳过已完成步骤。新增两行、修改一行后共六行，查询 `python` 应只返回 ID 5 和 6。恢复前必须由操作方确保从检查到恢复完成全程停写，脚本仅控制自身两条连接。
 

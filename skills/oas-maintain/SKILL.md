@@ -5,6 +5,18 @@ description: Use for periodic maintenance, ownership transfer or archival of com
 
 # oas-maintain
 
+## 维护与归档
+
+定期检查、移交或归档时，确认范围、保留策略、负责人、未结事项、可信归档位置、访问限制和恢复办法。
+
+1. 清点任务、分支、决策、依赖、支持期限和事故，确认关闭条件及禁止处置的记录。
+2. 标明每项继续使用、暂缓或可归档的理由、责任人和复查时间。保留权威链接、发布目录、回退证据及兼容和恢复期内的迁移历史与回放材料。
+3. 经授权后复制到新的受限位置，减少个人数据，排除密钥。记录源版本、摘要、保留期限和取回步骤。另选空目录试恢复，核对清单、摘要及可用性，再更新获准的索引。
+
+**交接与异常处理**　交接清单、遗留事项、归档位置、恢复证明、保留要求和接手人。不得部署、删除原件、改生产配置或擅自关闭活跃任务。校验或访问失败时保留原件，标注副本不完整，修复后重试恢复。
+
+**示例**　书签功能验收后，可恢复 Git 备份并核对提交和文件摘要。通过后仍不能据此删除开发工作树。
+
 ## Inputs
 
 Scope, retention policy, owners, open obligations, trusted archive destination, access restrictions and restore method.
